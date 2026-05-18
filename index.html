@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RARE PEOPLE — GENTE RARA</title>
+<meta name="description" content="Not for everyone. Only for the strange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050505;
+    --charcoal: #0d0d0d;
+    --graphite: #1a1a1a;
+    --ash: #2a2a2a;
+    --smoke: #3d3d3d;
+    --dim: #555;
+    --muted: #888;
+    --pale: #b0b0b0;
+    --ghost: #d4d4d4;
+    --white: #f0ede8;
+    --metal: #c8c2b8;
+    --accent: #8a7e6e;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CUSTOM CURSOR ─── */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--white);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(240,237,232,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease, border-color 0.3s ease;
+  }
+  .cursor.hover { width: 16px; height: 16px; }
+  .cursor-ring.hover { width: 56px; height: 56px; border-color: rgba(240,237,232,0.8); }
+
+  /* ─── GRAIN OVERLAY ─── */
+  .grain {
+    position: fixed; inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    animation: grain 0.4s steps(1) infinite;
+  }
+  @keyframes grain {
+    0%  { transform: translate(0,0); }
+    10% { transform: translate(-2%,-1%); }
+    20% { transform: translate(1%,2%); }
+    30% { transform: translate(-1%,1%); }
+    40% { transform: translate(2%,-2%); }
+    50% { transform: translate(-1%,0); }
+    60% { transform: translate(1%,1%); }
+    70% { transform: translate(0,-1%); }
+    80% { transform: translate(-2%,2%); }
+    90% { transform: translate(1%,-1%); }
+    100%{ transform: translate(0,0); }
+  }
+
+  /* ─── AUDIO TOGGLE ─── */
+  .audio-btn {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    z-index: 1000;
+    background: none;
+    border: 1px solid var(--smoke);
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    padding: 10px 16px;
+    cursor: none;
+    transition: all 0.4s ease;
+    text-transform: uppercase;
+  }
+  .audio-btn:hover { border-color: var(--pale); color: var(--white); background: rgba(255,255,255,0.03); }
+  .audio-btn.playing { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    mix-blend-mode: normal;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+  }
+  .nav-logo:hover { opacity: 1; }
+  .nav-right {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+  }
+  .nav-link {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-link:hover { color: var(--white); }
+  nav::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 48px; right: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--smoke), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  nav.scrolled::after { opacity: 1; }
+  nav.scrolled { background: rgba(5,5,5,0.8); backdrop-filter: blur(20px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 20%, rgba(40,35,30,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(25,20,15,0.6) 0%, transparent 60%),
+      var(--black);
+  }
+
+  /* Centipede SVG watermark in hero */
+  .hero-centipede {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.04;
+    width: 600px;
+    pointer-events: none;
+    animation: centipede-drift 20s ease-in-out infinite;
+  }
+  @keyframes centipede-drift {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+    50% { transform: translate(-50%, -52%) rotate(3deg); }
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 14vw, 200px);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+    mix-blend-mode: normal;
+  }
+  .hero-title .italic-line {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    color: var(--metal);
+    display: block;
+    font-size: clamp(60px, 10vw, 150px);
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 48px;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-tagline {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 280px;
+    font-style: italic;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 36px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+    transform: translateX(-101%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary:hover { color: var(--white); border: 1px solid var(--white); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-secondary {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .btn-secondary:hover { color: var(--pale); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.4s forwards;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--smoke), transparent);
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+  @keyframes scroll-line {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 0.8; transform: scaleY(0.6); }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { position: relative; overflow: hidden; }
+
+  .section-line {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--graphite), var(--ash), var(--graphite), transparent);
+  }
+
+  /* ─── MANIFESTO ─── */
+  .manifesto {
+    padding: 160px 48px;
+    background: var(--charcoal);
+  }
+  .manifesto-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 120px;
+    align-items: start;
+  }
+  .manifesto-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 8px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .manifesto-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3vw, 48px);
+    line-height: 1.3;
+    color: var(--ghost);
+    font-style: italic;
+  }
+  .manifesto-text em {
+    color: var(--accent);
+    font-style: normal;
+  }
+  .manifesto-sub {
+    margin-top: 48px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+    line-height: 2;
+    max-width: 480px;
+  }
+  .manifesto-counter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px;
+    color: var(--graphite);
+    line-height: 1;
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── GALLERY ─── */
+  .gallery {
+    padding: 120px 48px;
+    background: var(--black);
+  }
+  .gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 64px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .gallery-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 88px);
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .gallery-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--dim);
+    text-transform: uppercase;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--graphite);
+    cursor: none;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 5; grid-row: span 2; aspect-ratio: auto; }
+  .gallery-item:nth-child(2) { grid-column: span 4; aspect-ratio: 3/4; }
+  .gallery-item:nth-child(3) { grid-column: span 3; aspect-ratio: 3/4; }
+  .gallery-item:nth-child(4) { grid-column: span 7; aspect-ratio: 16/9; }
+  .gallery-item:nth-child(5) { grid-column: span 4; aspect-ratio: 3/4; }
+  .gallery-item:nth-child(6) { grid-column: span 4; aspect-ratio: 3/4; }
+  .gallery-item:nth-child(7) { grid-column: span 4; aspect-ratio: 3/4; }
+  .gallery-item:nth-child(8) { grid-column: span 4; aspect-ratio: 3/4; }
+
+  .gallery-inner {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .gallery-item:hover .gallery-inner { transform: scale(1.06); }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5,5,5,0);
+    transition: background 0.5s ease;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+  }
+  .gallery-item:hover .gallery-overlay { background: rgba(5,5,5,0.6); }
+  .gallery-caption {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.4s ease 0.1s;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; transform: translateY(0); }
+
+  /* Placeholder visuals for gallery items */
+  .gallery-visual {
+    width: 100%; height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .g1 { background: linear-gradient(160deg, #0d0d0d 0%, #1a1512 40%, #0a0806 100%); min-height: 700px; }
+  .g2 { background: linear-gradient(140deg, #111 0%, #1c1510 100%); min-height: 340px; }
+  .g3 { background: linear-gradient(160deg, #0f0f0f 0%, #1a1a1a 100%); min-height: 340px; }
+  .g4 { background: linear-gradient(180deg, #0c0c0c 0%, #171410 100%); min-height: 300px; }
+  .g5 { background: linear-gradient(150deg, #111 0%, #1c1a18 100%); min-height: 340px; }
+  .g6 { background: linear-gradient(170deg, #0e0e0e 0%, #161412 100%); min-height: 340px; }
+  .g7 { background: linear-gradient(130deg, #111 0%, #191714 100%); min-height: 340px; }
+  .g8 { background: linear-gradient(160deg, #0c0c0c 0%, #1a1816 100%); min-height: 340px; }
+
+  /* SVG figure silhouettes in gallery */
+  .figure-svg { position: absolute; bottom: 0; opacity: 0.5; }
+
+  /* ─── IDENTITY ─── */
+  .identity {
+    padding: 160px 48px;
+    background: var(--charcoal);
+    position: relative;
+  }
+  .identity-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .identity-symbol {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+  .centipede-symbol {
+    opacity: 0.7;
+    width: 280px;
+    height: 280px;
+    position: relative;
+    transition: opacity 0.5s;
+  }
+  .centipede-symbol:hover { opacity: 1; }
+  .symbol-ring {
+    position: absolute;
+    inset: -40px;
+    border: 1px solid rgba(200,194,184,0.1);
+    border-radius: 50%;
+    animation: spin 40s linear infinite;
+  }
+  .symbol-ring-2 {
+    position: absolute;
+    inset: -70px;
+    border: 1px solid rgba(200,194,184,0.05);
+    border-radius: 50%;
+    animation: spin 60s linear infinite reverse;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .identity-content { }
+  .identity-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 32px;
+  }
+  .identity-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 40px;
+  }
+  .identity-body {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    line-height: 2.2;
+    color: var(--dim);
+    border-left: 1px solid var(--ash);
+    padding-left: 24px;
+  }
+  .identity-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 40px;
+  }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--smoke);
+    border: 1px solid var(--ash);
+    padding: 8px 16px;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .tag:hover { color: var(--pale); border-color: var(--smoke); }
+
+  /* ─── COMING SOON ─── */
+  .coming-soon {
+    padding: 200px 48px;
+    background: var(--black);
+    text-align: center;
+    position: relative;
+  }
+  .cs-noise {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(35,30,25,0.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cs-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 2;
+  }
+  .cs-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .cs-subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 36px);
+    color: var(--metal);
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .cs-cta-group {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+  .btn-ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: none;
+    border: 1px solid var(--pale);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 20px 44px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .btn-ig::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+  }
+  .btn-ig:hover::before { transform: scaleX(1); }
+  .btn-ig:hover { color: var(--black); }
+  .btn-ig span, .btn-ig svg { position: relative; z-index: 1; transition: color 0.4s ease; }
+  .btn-ig:hover span, .btn-ig:hover svg { color: var(--black); }
+
+  .cs-count {
+    margin-top: 80px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+  }
+  .count-item {
+    text-align: center;
+    border-top: 1px solid var(--ash);
+    padding-top: 24px;
+    min-width: 120px;
+  }
+  .count-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--pale);
+    line-height: 1;
+    display: block;
+  }
+  .count-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: 8px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 80px 48px 48px;
+    background: var(--charcoal);
+    border-top: 1px solid var(--graphite);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .footer-brand .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    display: block;
+    margin-bottom: 16px;
+    text-decoration: none;
+  }
+  .footer-brand p {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+    line-height: 2;
+  }
+  .footer-centipede {
+    display: flex;
+    justify-content: center;
+    opacity: 0.3;
+    transition: opacity 0.4s;
+  }
+  .footer-centipede:hover { opacity: 0.6; }
+  .footer-ig {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .footer-ig-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .footer-ig-link {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .footer-ig-link:hover { color: var(--metal); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 1px solid var(--graphite);
+  }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: var(--smoke);
+  }
+  .footer-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: var(--smoke);
+    font-style: italic;
+  }
+
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── GLITCH TEXT EFFECT ─── */
+  .glitch {
+    position: relative;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+  .glitch::before {
+    color: rgba(200,194,184,0.3);
+    animation: glitch-1 8s steps(1) infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%);
+  }
+  .glitch::after {
+    color: rgba(138,126,110,0.3);
+    animation: glitch-2 8s steps(1) infinite;
+    clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%);
+  }
+  @keyframes glitch-1 {
+    0%, 90%, 100% { transform: translate(0); opacity: 0; }
+    92% { transform: translate(-2px, 1px); opacity: 1; }
+    94% { transform: translate(2px, -1px); opacity: 1; }
+    96% { transform: translate(0); opacity: 0; }
+  }
+  @keyframes glitch-2 {
+    0%, 85%, 100% { transform: translate(0); opacity: 0; }
+    87% { transform: translate(3px, -2px); opacity: 1; }
+    89% { transform: translate(-1px, 2px); opacity: 1; }
+    91% { transform: translate(0); opacity: 0; }
+  }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    overflow: hidden;
+    padding: 24px 0;
+    background: var(--graphite);
+    border-top: 1px solid var(--ash);
+    border-bottom: 1px solid var(--ash);
+  }
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.3em;
+    color: var(--smoke);
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    color: var(--accent);
+    padding: 0 4px;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-right { display: none; }
+    .hero { padding: 0 24px 80px; }
+    .manifesto { padding: 80px 24px; }
+    .manifesto-inner { grid-template-columns: 1fr; gap: 40px; }
+    .manifesto-label { writing-mode: horizontal-tb; transform: none; }
+    .manifesto-counter { display: none; }
+    .gallery { padding: 80px 24px; }
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .gallery-item:nth-child(n) { grid-column: span 1; aspect-ratio: 3/4; min-height: auto; }
+    .gallery-item:nth-child(1) { grid-column: span 2; }
+    .identity { padding: 80px 24px; }
+    .identity-inner { grid-template-columns: 1fr; gap: 48px; }
+    .identity-symbol { order: -1; }
+    .coming-soon { padding: 120px 24px; }
+    .cs-count { gap: 32px; flex-wrap: wrap; }
+    footer { padding: 60px 24px 40px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-ig { align-items: flex-start; }
+    .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .audio-btn { bottom: 20px; right: 20px; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Grain overlay -->
+<div class="grain"></div>
+
+<!-- Audio toggle -->
+<button class="audio-btn" id="audioBtn" aria-label="Toggle ambient sound">
+  <span id="audioLabel">◎ SOUND OFF</span>
+</button>
+
+<!-- Hidden audio element -->
+<audio id="ambientAudio" loop>
+  <!-- Replace src with actual audio file -->
+  <source src="" type="audio/mpeg">
+</audio>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">RARE PEOPLE</a>
+  <div class="nav-right">
+    <a href="#manifesto" class="nav-link">Manifiesto</a>
+    <a href="#identity" class="nav-link">Identidad</a>
+    <a href="https://instagram.com" target="_blank" class="nav-link">Instagram ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Large centipede watermark -->
+  <svg class="hero-centipede" viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="var(--white)" stroke="none">
+      <!-- Body segments -->
+      <ellipse cx="200" cy="60" rx="18" ry="10"/>
+      <ellipse cx="175" cy="60" rx="16" ry="9"/>
+      <ellipse cx="152" cy="60" rx="15" ry="9"/>
+      <ellipse cx="130" cy="60" rx="15" ry="9"/>
+      <ellipse cx="108" cy="60" rx="14" ry="8"/>
+      <ellipse cx="87" cy="60" rx="13" ry="8"/>
+      <ellipse cx="67" cy="60" rx="13" ry="8"/>
+      <ellipse cx="48" cy="60" rx="12" ry="7"/>
+      <ellipse cx="31" cy="60" rx="11" ry="7"/>
+      <ellipse cx="17" cy="60" rx="9" ry="6"/>
+      <ellipse cx="225" cy="60" rx="16" ry="9"/>
+      <ellipse cx="248" cy="60" rx="15" ry="9"/>
+      <ellipse cx="270" cy="60" rx="14" ry="8"/>
+      <ellipse cx="291" cy="60" rx="13" ry="8"/>
+      <ellipse cx="311" cy="60" rx="13" ry="8"/>
+      <ellipse cx="330" cy="60" rx="12" ry="7"/>
+      <ellipse cx="348" cy="60" rx="11" ry="7"/>
+      <ellipse cx="364" cy="60" rx="9" ry="6"/>
+      <!-- Head -->
+      <ellipse cx="7" cy="60" rx="7" ry="5"/>
+      <circle cx="4" cy="57" r="1.5"/>
+      <circle cx="4" cy="63" r="1.5"/>
+      <!-- Antennae -->
+      <line x1="7" y1="56" x2="0" y2="48" stroke="var(--white)" stroke-width="1"/>
+      <line x1="7" y1="64" x2="0" y2="72" stroke="var(--white)" stroke-width="1"/>
+      <!-- Legs pairs -->
+      <g stroke="var(--white)" stroke-width="0.8" fill="none">
+        <line x1="17" y1="54" x2="12" y2="44"/><line x1="17" y1="66" x2="12" y2="76"/>
+        <line x1="31" y1="54" x2="24" y2="44"/><line x1="31" y1="66" x2="24" y2="76"/>
+        <line x1="48" y1="54" x2="40" y2="43"/><line x1="48" y1="66" x2="40" y2="77"/>
+        <line x1="67" y1="54" x2="58" y2="43"/><line x1="67" y1="66" x2="58" y2="77"/>
+        <line x1="87" y1="54" x2="77" y2="43"/><line x1="87" y1="66" x2="77" y2="77"/>
+        <line x1="108" y1="54" x2="97" y2="43"/><line x1="108" y1="66" x2="97" y2="77"/>
+        <line x1="130" y1="54" x2="119" y2="43"/><line x1="130" y1="66" x2="119" y2="77"/>
+        <line x1="152" y1="54" x2="141" y2="43"/><line x1="152" y1="66" x2="141" y2="77"/>
+        <line x1="175" y1="54" x2="163" y2="43"/><line x1="175" y1="66" x2="163" y2="77"/>
+        <line x1="200" y1="53" x2="188" y2="42"/><line x1="200" y1="67" x2="188" y2="78"/>
+        <line x1="225" y1="54" x2="213" y2="43"/><line x1="225" y1="66" x2="213" y2="77"/>
+        <line x1="248" y1="54" x2="237" y2="43"/><line x1="248" y1="66" x2="237" y2="77"/>
+        <line x1="270" y1="54" x2="260" y2="43"/><line x1="270" y1="66" x2="260" y2="77"/>
+        <line x1="291" y1="54" x2="281" y2="43"/><line x1="291" y1="66" x2="281" y2="77"/>
+        <line x1="311" y1="54" x2="301" y2="43"/><line x1="311" y1="66" x2="301" y2="77"/>
+        <line x1="330" y1="54" x2="321" y2="44"/><line x1="330" y1="66" x2="321" y2="76"/>
+        <line x1="348" y1="55" x2="340" y2="45"/><line x1="348" y1="65" x2="340" y2="75"/>
+        <line x1="364" y1="56" x2="357" y2="47"/><line x1="364" y1="64" x2="357" y2="73"/>
+      </g>
+    </g>
+  </svg>
+
+  <p class="hero-label">— GENTE RARA — Est. MMXXV —</p>
+
+  <h1 class="hero-title glitch" data-text="RARE PEOPLE">
+    RARE<br>
+    <span class="italic-line">People</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-tagline">
+      For those who were never<br>meant to belong.<br>
+      <br>
+      For the misunderstood.<br>
+      The estranged. The rare.
+    </p>
+    <div class="hero-cta">
+      <a href="https://instagram.com" target="_blank" class="btn-primary">
+        <span>Follow the Signal</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1">
+          <path d="M1 13L13 1M13 1H5M13 1V9" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+      </a>
+      <a href="#manifesto" class="btn-secondary">↓ Enter</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-text">RARE PEOPLE <span class="marquee-dot">●</span> GENTE RARA <span class="marquee-dot">●</span> NO ERES PARA TODOS <span class="marquee-dot">●</span> FIRST COLLECTION <span class="marquee-dot">●</span> COMING SOON <span class="marquee-dot">●</span> ROPA PARA EXTRAÑOS <span class="marquee-dot">●</span> RARE PEOPLE <span class="marquee-dot">●</span> GENTE RARA <span class="marquee-dot">●</span> NO ERES PARA TODOS <span class="marquee-dot">●</span> FIRST COLLECTION <span class="marquee-dot">●</span> COMING SOON <span class="marquee-dot">●</span> ROPA PARA EXTRAÑOS <span class="marquee-dot">●</span> RARE PEOPLE <span class="marquee-dot">●</span> GENTE RARA <span class="marquee-dot">●</span></span>
+    <span class="marquee-text" aria-hidden="true">RARE PEOPLE <span class="marquee-dot">●</span> GENTE RARA <span class="marquee-dot">●</span> NO ERES PARA TODOS <span class="marquee-dot">●</span> FIRST COLLECTION <span class="marquee-dot">●</span> COMING SOON <span class="marquee-dot">●</span> ROPA PARA EXTRAÑOS <span class="marquee-dot">●</span> RARE PEOPLE <span class="marquee-dot">●</span> GENTE RARA <span class="marquee-dot">●</span> NO ERES PARA TODOS <span class="marquee-dot">●</span> FIRST COLLECTION <span class="marquee-dot">●</span> COMING SOON <span class="marquee-dot">●</span> ROPA PARA EXTRAÑOS <span class="marquee-dot">●</span> RARE PEOPLE <span class="marquee-dot">●</span> GENTE RARA <span class="marquee-dot">●</span></span>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="manifesto-inner">
+    <div>
+      <p class="manifesto-label reveal">Manifiesto</p>
+    </div>
+    <div>
+      <p class="manifesto-text reveal">
+        Rara es la mente que no encaja.<br>
+        Raro es el cuerpo que <em>rechaza</em> el molde.<br>
+        Rara es la persona que elige<br>
+        la <em>incomodidad</em> sobre la aprobación.
+      </p>
+      <p class="manifesto-sub reveal reveal-delay-2">
+        RARE PEOPLE is not a clothing brand.<br>
+        It is a declaration.<br><br>
+        We dress the ones who were always<br>
+        too much, too little, or too strange<br>
+        for everywhere else.<br><br>
+        Wear it like a wound.<br>
+        Wear it like armor.
+      </p>
+    </div>
+  </div>
+  <div class="manifesto-counter" aria-hidden="true">001</div>
+</section>
+
+<div class="section-line"></div>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <h2 class="gallery-title reveal">VISIONES<br>PREVIAS</h2>
+    <p class="gallery-note reveal reveal-delay-2">— Primera colección —</p>
+  </div>
+
+  <div class="gallery-grid">
+    <!-- Item 1: Large hero piece -->
+    <div class="gallery-item" data-index="01">
+      <div class="gallery-inner">
+        <div class="gallery-visual g1">
+          <!-- Abstract figure silhouette -->
+          <svg width="340" height="520" viewBox="0 0 340 520" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:0.18" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="170" cy="80" rx="40" ry="46" fill="#c8c2b8"/>
+            <rect x="140" y="124" width="60" height="10" rx="5" fill="#c8c2b8"/>
+            <path d="M145 134 Q120 180 105 240 Q95 270 100 300 L150 300 Q155 260 155 230 L155 280 L155 420 L140 520 L165 520 L170 400 L175 520 L200 520 L185 420 L185 280 L185 230 Q185 260 190 300 L240 300 Q245 270 235 240 Q220 180 195 134 Z" fill="#c8c2b8" opacity="0.7"/>
+            <path d="M105 170 Q80 190 70 220 Q65 240 75 245 L100 235 Q105 210 115 195 Z" fill="#c8c2b8" opacity="0.6"/>
+            <path d="M235 170 Q260 190 270 220 Q275 240 265 245 L240 235 Q235 210 225 195 Z" fill="#c8c2b8" opacity="0.6"/>
+          </svg>
+          <!-- Distortion lines -->
+          <svg width="100%" height="100%" style="position:absolute;inset:0;opacity:0.06" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">
+            <line x1="0" y1="200" x2="400" y2="195" stroke="white" stroke-width="0.5"/>
+            <line x1="0" y1="350" x2="400" y2="345" stroke="white" stroke-width="0.5"/>
+            <line x1="200" y1="0" x2="195" y2="600" stroke="white" stroke-width="0.5"/>
+          </svg>
+          <!-- Text overlay -->
+          <div style="position:absolute;top:40px;left:32px;">
+            <p style="font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:0.5em;color:rgba(200,194,184,0.5);text-transform:uppercase;">Fragment 001</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Archive — Noche Sin Nombre</span>
+      </div>
+    </div>
+
+    <!-- Item 2 -->
+    <div class="gallery-item" data-index="02">
+      <div class="gallery-inner">
+        <div class="gallery-visual g2">
+          <svg width="160" height="280" viewBox="0 0 160 280" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:0.2" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="80" cy="42" rx="26" ry="30" fill="#c8c2b8"/>
+            <path d="M65 72 Q45 110 40 160 L60 160 Q62 130 65 110 L65 200 L57 280 L75 280 L80 220 L85 280 L103 280 L95 200 L95 110 Q98 130 100 160 L120 160 Q115 110 95 72 Z" fill="#c8c2b8" opacity="0.65"/>
+          </svg>
+          <div style="position:absolute;top:24px;right:24px;">
+            <p style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.3em;color:rgba(200,194,184,0.3);writing-mode:vertical-rl;">Soledad Controlada</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Lookbook — Vol. I</span>
+      </div>
+    </div>
+
+    <!-- Item 3 -->
+    <div class="gallery-item" data-index="03">
+      <div class="gallery-inner">
+        <div class="gallery-visual g3">
+          <!-- Centipede motif -->
+          <svg width="120" height="36" viewBox="0 0 240 72" style="opacity:0.25" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#c8c2b8">
+              <ellipse cx="30" cy="36" rx="12" ry="7"/>
+              <ellipse cx="55" cy="36" rx="11" ry="6.5"/>
+              <ellipse cx="78" cy="36" rx="10" ry="6"/>
+              <ellipse cx="100" cy="36" rx="10" ry="6"/>
+              <ellipse cx="121" cy="36" rx="10" ry="6"/>
+              <ellipse cx="142" cy="36" rx="10" ry="6"/>
+              <ellipse cx="163" cy="36" rx="10" ry="6"/>
+              <ellipse cx="183" cy="36" rx="9" ry="5.5"/>
+              <ellipse cx="202" cy="36" rx="9" ry="5.5"/>
+              <ellipse cx="220" cy="36" rx="8" ry="5"/>
+              <ellipse cx="14" cy="36" rx="7" ry="5"/>
+            </g>
+            <g stroke="#c8c2b8" stroke-width="0.7" fill="none">
+              <line x1="14" y1="32" x2="9" y2="26"/><line x1="14" y1="40" x2="9" y2="46"/>
+              <line x1="30" y1="30" x2="24" y2="22"/><line x1="30" y1="42" x2="24" y2="50"/>
+              <line x1="55" y1="30" x2="48" y2="21"/><line x1="55" y1="42" x2="48" y2="51"/>
+              <line x1="78" y1="30" x2="71" y2="21"/><line x1="78" y1="42" x2="71" y2="51"/>
+              <line x1="100" y1="30" x2="93" y2="21"/><line x1="100" y1="42" x2="93" y2="51"/>
+              <line x1="121" y1="30" x2="114" y2="21"/><line x1="121" y1="42" x2="114" y2="51"/>
+              <line x1="142" y1="30" x2="135" y2="21"/><line x1="142" y1="42" x2="135" y2="51"/>
+              <line x1="163" y1="30" x2="156" y2="21"/><line x1="163" y1="42" x2="156" y2="51"/>
+              <line x1="183" y1="31" x2="176" y2="22"/><line x1="183" y1="41" x2="176" y2="50"/>
+              <line x1="202" y1="31" x2="196" y2="23"/><line x1="202" y1="41" x2="196" y2="49"/>
+              <line x1="220" y1="32" x2="214" y2="25"/><line x1="220" y1="40" x2="214" y2="47"/>
+            </g>
+          </svg>
+          <div style="position:absolute;bottom:20px;left:20px;right:20px;">
+            <div style="height:1px;background:rgba(200,194,184,0.2);margin-bottom:12px;"></div>
+            <p style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.1em;color:rgba(200,194,184,0.3);">GENTE<br>RARA</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Símbolo — Marca</span>
+      </div>
+    </div>
+
+    <!-- Item 4: Wide -->
+    <div class="gallery-item" data-index="04">
+      <div class="gallery-inner">
+        <div class="gallery-visual g4" style="min-height:300px;">
+          <!-- Two figures -->
+          <svg width="500" height="260" viewBox="0 0 500 260" style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);opacity:0.15" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="160" cy="44" rx="22" ry="26" fill="#c8c2b8"/>
+            <path d="M148 70 Q132 100 128 140 L148 140 Q150 118 152 100 L152 180 L145 260 L162 260 L165 200 L168 260 L185 260 L178 180 L178 100 Q180 118 182 140 L202 140 Q198 100 182 70 Z" fill="#c8c2b8" opacity="0.7"/>
+            <ellipse cx="340" cy="44" rx="22" ry="26" fill="#c8c2b8"/>
+            <path d="M328 70 Q312 100 308 140 L328 140 Q330 118 332 100 L332 180 L325 260 L342 260 L345 200 L348 260 L365 260 L358 180 L358 100 Q360 118 362 140 L382 140 Q378 100 362 70 Z" fill="#c8c2b8" opacity="0.7"/>
+          </svg>
+          <div style="position:absolute;top:32px;left:40px;">
+            <p style="font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:0.05em;color:rgba(200,194,184,0.08);line-height:1;">EXTRAÑOS<br>ENTRE SÍ</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Diptych — Soledades Paralelas</span>
+      </div>
+    </div>
+
+    <!-- Items 5-8 -->
+    <div class="gallery-item" data-index="05">
+      <div class="gallery-inner">
+        <div class="gallery-visual g5">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <p style="font-family:'DM Serif Display',serif;font-style:italic;font-size:36px;color:rgba(200,194,184,0.15);text-align:center;line-height:1.2;">Wear it<br>like a<br>wound.</p>
+          </div>
+          <div style="position:absolute;bottom:24px;left:24px;right:24px;height:1px;background:rgba(200,194,184,0.1);"></div>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Editorial — Fragmento III</span>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-index="06">
+      <div class="gallery-inner">
+        <div class="gallery-visual g6">
+          <svg width="100" height="200" viewBox="0 0 100 200" style="opacity:0.18;position:absolute" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="28" rx="18" ry="21" fill="#c8c2b8"/>
+            <path d="M42 49 Q30 75 28 110 L43 110 Q45 88 46 72 L46 140 L40 200 L53 200 L55 155 L57 200 L70 200 L64 140 L64 72 Q65 88 67 110 L82 110 Q80 75 68 49 Z" fill="#c8c2b8" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Form — Sin Nombre</span>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-index="07">
+      <div class="gallery-inner">
+        <div class="gallery-visual g7">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+            <!-- Mini centipede repeated -->
+            <svg width="80" height="24" viewBox="0 0 160 48" style="opacity:0.2" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#c8c2b8">
+                <ellipse cx="20" cy="24" rx="8" ry="5"/><ellipse cx="36" cy="24" rx="7" ry="4.5"/>
+                <ellipse cx="51" cy="24" rx="7" ry="4.5"/><ellipse cx="65" cy="24" rx="6" ry="4"/>
+                <ellipse cx="78" cy="24" rx="6" ry="4"/><ellipse cx="91" cy="24" rx="6" ry="4"/>
+                <ellipse cx="104" cy="24" rx="6" ry="4"/><ellipse cx="117" cy="24" rx="5" ry="3.5"/>
+                <ellipse cx="129" cy="24" rx="5" ry="3.5"/><ellipse cx="140" cy="24" rx="4" ry="3"/>
+                <ellipse cx="10" cy="24" rx="5" ry="3.5"/>
+              </g>
+            </svg>
+            <svg width="60" height="20" viewBox="0 0 120 40" style="opacity:0.12" xmlns="http://www.w3.org/2000/svg">
+              <g fill="#c8c2b8">
+                <ellipse cx="15" cy="20" rx="6" ry="4"/><ellipse cx="28" cy="20" rx="5.5" ry="3.5"/>
+                <ellipse cx="40" cy="20" rx="5" ry="3"/><ellipse cx="51" cy="20" rx="5" ry="3"/>
+                <ellipse cx="62" cy="20" rx="5" ry="3"/><ellipse cx="73" cy="20" rx="5" ry="3"/>
+                <ellipse cx="84" cy="20" rx="4.5" ry="3"/><ellipse cx="94" cy="20" rx="4" ry="2.5"/>
+                <ellipse cx="7" cy="20" rx="4" ry="3"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Motif — Repetición</span>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-index="08">
+      <div class="gallery-inner">
+        <div class="gallery-visual g8">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+            <p style="font-family:'Bebas Neue',sans-serif;font-size:72px;letter-spacing:0.05em;color:rgba(200,194,184,0.07);line-height:1;">RP</p>
+            <div style="width:40px;height:1px;background:rgba(200,194,184,0.15);"></div>
+            <p style="font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.4em;color:rgba(200,194,184,0.2);text-transform:uppercase;">2025</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-caption">Marca — Identity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-line"></div>
+
+<!-- IDENTITY / SYMBOL -->
+<section class="identity" id="identity">
+  <div class="identity-inner">
+    <div class="identity-symbol">
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;">
+        <div class="symbol-ring-2"></div>
+        <div class="symbol-ring"></div>
+        <div class="centipede-symbol">
+          <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" width="280" height="280">
+            <!-- Circular arrangement of centipede segments -->
+            <g fill="none" stroke="rgba(200,194,184,0.8)" stroke-width="0.8">
+              <circle cx="140" cy="140" r="90" stroke-dasharray="4 8" stroke-width="0.5" opacity="0.3"/>
+            </g>
+            <!-- Central centipede, horizontal -->
+            <g transform="translate(140,140)">
+              <g fill="#c8c2b8" opacity="0.9">
+                <ellipse cx="0" cy="0" rx="14" ry="8"/>
+                <ellipse cx="-22" cy="0" rx="12" ry="7"/>
+                <ellipse cx="-42" cy="0" rx="11" ry="6.5"/>
+                <ellipse cx="-61" cy="0" rx="10" ry="6"/>
+                <ellipse cx="-79" cy="0" rx="9" ry="5.5"/>
+                <ellipse cx="-96" cy="0" rx="8" ry="5"/>
+                <ellipse cx="-111" cy="0" rx="7" ry="4.5"/>
+                <ellipse cx="22" cy="0" rx="12" ry="7"/>
+                <ellipse cx="42" cy="0" rx="11" ry="6.5"/>
+                <ellipse cx="61" cy="0" rx="10" ry="6"/>
+                <ellipse cx="79" cy="0" rx="9" ry="5.5"/>
+                <ellipse cx="96" cy="0" rx="8" ry="5"/>
+                <ellipse cx="111" cy="0" rx="7" ry="4.5"/>
+              </g>
+              <!-- Head -->
+              <ellipse cx="-123" cy="0" rx="5.5" ry="4" fill="#c8c2b8" opacity="0.9"/>
+              <circle cx="-126" cy="-2.5" r="1.2" fill="#c8c2b8"/>
+              <circle cx="-126" cy="2.5" r="1.2" fill="#c8c2b8"/>
+              <line x1="-128" y1="-3" x2="-134" y2="-9" stroke="#c8c2b8" stroke-width="0.8"/>
+              <line x1="-128" y1="3" x2="-134" y2="9" stroke="#c8c2b8" stroke-width="0.8"/>
+              <!-- Legs -->
+              <g stroke="#c8c2b8" stroke-width="0.7" fill="none" opacity="0.8">
+                <line x1="-111" y1="-4" x2="-117" y2="-12"/><line x1="-111" y1="4" x2="-117" y2="12"/>
+                <line x1="-96" y1="-4.5" x2="-102" y2="-13"/><line x1="-96" y1="4.5" x2="-102" y2="13"/>
+                <line x1="-79" y1="-5" x2="-85" y2="-14"/><line x1="-79" y1="5" x2="-85" y2="14"/>
+                <line x1="-61" y1="-5.5" x2="-67" y2="-15"/><line x1="-61" y1="5.5" x2="-67" y2="15"/>
+                <line x1="-42" y1="-6" x2="-48" y2="-16"/><line x1="-42" y1="6" x2="-48" y2="16"/>
+                <line x1="-22" y1="-6.5" x2="-28" y2="-17"/><line x1="-22" y1="6.5" x2="-28" y2="17"/>
+                <line x1="0" y1="-7" x2="-6" y2="-18"/><line x1="0" y1="7" x2="-6" y2="18"/>
+                <line x1="22" y1="-6.5" x2="28" y2="-17"/><line x1="22" y1="6.5" x2="28" y2="17"/>
+                <line x1="42" y1="-6" x2="48" y2="-16"/><line x1="42" y1="6" x2="48" y2="16"/>
+                <line x1="61" y1="-5.5" x2="67" y2="-15"/><line x1="61" y1="5.5" x2="67" y2="15"/>
+                <line x1="79" y1="-5" x2="85" y2="-14"/><line x1="79" y1="5" x2="85" y2="14"/>
+                <line x1="96" y1="-4.5" x2="102" y2="-13"/><line x1="96" y1="4.5" x2="102" y2="13"/>
+                <line x1="111" y1="-4" x2="117" y2="-12"/><line x1="111" y1="4" x2="117" y2="12"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="identity-content">
+      <p class="identity-eyebrow reveal">— El Símbolo —</p>
+      <h2 class="identity-heading reveal reveal-delay-1">
+        LA MARCA<br>
+        <span style="font-family:'DM Serif Display',serif;font-style:italic;color:var(--metal);">del Extraño</span>
+      </h2>
+      <p class="identity-body reveal reveal-delay-2">
+        The centipede moves with precision through<br>
+        unseen places. It is neither beautiful nor hideous—<br>
+        it is simply itself, unapologetically.<br><br>
+        Like Rare People.<br><br>
+        It is our isotype. Our silent mark.<br>
+        It appears where it is unexpected.<br>
+        It disappears when observed too directly.
+      </p>
+      <div class="identity-tags reveal reveal-delay-3">
+        <span class="tag">Outsider</span>
+        <span class="tag">Extraño</span>
+        <span class="tag">Strange Mind</span>
+        <span class="tag">Anti-Normal</span>
+        <span class="tag">Rare</span>
+        <span class="tag">Gente Rara</span>
+        <span class="tag">No Encajas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMING SOON / IG CTA -->
+<section class="coming-soon" id="coming-soon">
+  <div class="cs-noise"></div>
+
+  <p class="cs-label reveal">— Primera Colección —</p>
+  <h2 class="cs-title reveal reveal-delay-1">COMING<br>SOON</h2>
+  <p class="cs-subtitle reveal reveal-delay-2">For the rare. For the strange.</p>
+
+  <div class="cs-cta-group reveal reveal-delay-3">
+    <a href="https://instagram.com" target="_blank" class="btn-ig">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>@rarepeopleofficial</span>
+    </a>
+  </div>
+
+  <div class="cs-count reveal reveal-delay-4">
+    <div class="count-item">
+      <span class="count-num">001</span>
+      <p class="count-label">Colección</p>
+    </div>
+    <div class="count-item">
+      <span class="count-num">∞</span>
+      <p class="count-label">Piezas Raras</p>
+    </div>
+    <div class="count-item">
+      <span class="count-num">2025</span>
+      <p class="count-label">Año Cero</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">RARE PEOPLE</a>
+      <p>Gente Rara.<br>No eres para todos.<br>Y eso te hace perfecto.</p>
+    </div>
+
+    <div class="footer-centipede">
+      <svg width="180" height="54" viewBox="0 0 240 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g fill="#c8c2b8">
+          <ellipse cx="30" cy="36" rx="12" ry="7"/>
+          <ellipse cx="55" cy="36" rx="11" ry="6.5"/>
+          <ellipse cx="78" cy="36" rx="10" ry="6"/>
+          <ellipse cx="100" cy="36" rx="10" ry="6"/>
+          <ellipse cx="121" cy="36" rx="10" ry="6"/>
+          <ellipse cx="142" cy="36" rx="10" ry="6"/>
+          <ellipse cx="163" cy="36" rx="10" ry="6"/>
+          <ellipse cx="183" cy="36" rx="9" ry="5.5"/>
+          <ellipse cx="202" cy="36" rx="9" ry="5.5"/>
+          <ellipse cx="220" cy="36" rx="8" ry="5"/>
+          <ellipse cx="232" cy="36" rx="6" ry="4.5"/>
+          <ellipse cx="14" cy="36" rx="7" ry="5"/>
+          <ellipse cx="4" cy="36" rx="5" ry="4"/>
+        </g>
+        <g stroke="#c8c2b8" stroke-width="0.7" fill="none">
+          <line x1="4" y1="32" x2="1" y2="26"/><line x1="4" y1="40" x2="1" y2="46"/>
+          <line x1="14" y1="31" x2="9" y2="23"/><line x1="14" y1="41" x2="9" y2="49"/>
+          <line x1="30" y1="29" x2="23" y2="20"/><line x1="30" y1="43" x2="23" y2="52"/>
+          <line x1="55" y1="29" x2="47" y2="20"/><line x1="55" y1="43" x2="47" y2="52"/>
+          <line x1="78" y1="30" x2="70" y2="21"/><line x1="78" y1="42" x2="70" y2="51"/>
+          <line x1="100" y1="30" x2="92" y2="21"/><line x1="100" y1="42" x2="92" y2="51"/>
+          <line x1="121" y1="30" x2="113" y2="21"/><line x1="121" y1="42" x2="113" y2="51"/>
+          <line x1="142" y1="30" x2="134" y2="21"/><line x1="142" y1="42" x2="134" y2="51"/>
+          <line x1="163" y1="30" x2="155" y2="21"/><line x1="163" y1="42" x2="155" y2="51"/>
+          <line x1="183" y1="30" x2="175" y2="22"/><line x1="183" y1="42" x2="175" y2="50"/>
+          <line x1="202" y1="31" x2="195" y2="23"/><line x1="202" y1="41" x2="195" y2="49"/>
+          <line x1="220" y1="32" x2="213" y2="24"/><line x1="220" y1="40" x2="213" y2="48"/>
+          <line x1="232" y1="32" x2="226" y2="26"/><line x1="232" y1="40" x2="226" y2="46"/>
+        </g>
+        <!-- Head antennae -->
+        <line x1="4" y1="33" x2="-2" y2="26" stroke="#c8c2b8" stroke-width="0.7"/>
+        <line x1="4" y1="39" x2="-2" y2="46" stroke="#c8c2b8" stroke-width="0.7"/>
+        <circle cx="4" cy="33" r="1" fill="#c8c2b8"/>
+        <circle cx="4" cy="39" r="1" fill="#c8c2b8"/>
+      </svg>
+    </div>
+
+    <div class="footer-ig">
+      <p class="footer-ig-label">Síguenos</p>
+      <a href="https://instagram.com" target="_blank" class="footer-ig-link">@rarepeopleofficial</a>
+      <a href="https://instagram.com" target="_blank" class="btn-secondary">Ver Instagram ↗</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 RARE PEOPLE — GENTE RARA. All rights reserved.</p>
+    <p class="footer-note">Not for everyone.</p>
+  </div>
+</footer>
+
+<script>
+  // ─── CURSOR ───
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .gallery-item, .tag').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); cursorRing.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); cursorRing.classList.remove('hover'); });
+  });
+
+  // ─── NAV SCROLL ───
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─── REVEAL ON SCROLL ───
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ─── AUDIO TOGGLE ───
+  const audioBtn = document.getElementById('audioBtn');
+  const audioLabel = document.getElementById('audioLabel');
+  let playing = false;
+
+  // ─── AUDIO GENERATIVO (WEB AUDIO API) ───
+  let audioCtx = null;
+  let mainGain = null;
+  let osc1, osc2, lfo, filter;
+
+  function initAudio() {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    mainGain = audioCtx.createGain();
+    mainGain.gain.setValueAtTime(0, audioCtx.currentTime);
+    mainGain.connect(audioCtx.destination);
+
+    filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(160, audioCtx.currentTime);
+    filter.Q.setValueAtTime(4, audioCtx.currentTime);
+    filter.connect(mainGain);
+
+    osc1 = audioCtx.createOscillator();
+    osc1.type = 'sawtooth';
+    osc1.frequency.setValueAtTime(55, audioCtx.currentTime);
+    let gainOsc1 = audioCtx.createGain();
+    gainOsc1.gain.setValueAtTime(0.25, audioCtx.currentTime);
+    osc1.connect(gainOsc1);
+    gainOsc1.connect(filter);
+
+    osc2 = audioCtx.createOscillator();
+    osc2.type = 'square';
+    osc2.frequency.setValueAtTime(55.3, audioCtx.currentTime);
+    let gainOsc2 = audioCtx.createGain();
+    gainOsc2.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    osc2.connect(gainOsc2);
+    gainOsc2.connect(filter);
+
+    lfo = audioCtx.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.setValueAtTime(0.07, audioCtx.currentTime);
+    let lfoGain = audioCtx.createGain();
+    lfoGain.gain.setValueAtTime(50, audioCtx.currentTime);
+    lfo.connect(lfoGain);
+    lfoGain.connect(filter.frequency);
+
+    osc1.start();
+    osc2.start();
+    lfo.start();
+  }
+
+  audioBtn.addEventListener('click', () => {
+    const fadeDuration = 2.0;
+    if (!playing) {
+      if (!audioCtx) {
+        initAudio();
+      } else if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      mainGain.gain.setValueAtTime(mainGain.gain.value, audioCtx.currentTime);
+      mainGain.gain.linearRampToValueAtTime(0.5, audioCtx.currentTime + fadeDuration);
+      audioLabel.textContent = '◉ SOUND ON';
+      audioBtn.classList.add('playing');
+      playing = true;
+    } else {
+      mainGain.gain.setValueAtTime(mainGain.gain.value, audioCtx.currentTime);
+      mainGain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + fadeDuration);
+      audioLabel.textContent = '◎ SOUND OFF';
+      audioBtn.classList.remove('playing');
+      setTimeout(() => {
+        if (!playing && audioCtx) audioCtx.suspend();
+      }, fadeDuration * 1000);
+      playing = false;
+    }
+  });
+
+  // ─── PARALLAX HERO ───
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const heroBg = document.querySelector('.hero-bg');
+    const heroCenti = document.querySelector('.hero-centipede');
+    if (heroBg) heroBg.style.transform = `translateY(${y * 0.3}px)`;
+    if (heroCenti) heroCenti.style.transform = `translate(-50%, calc(-50% + ${y * 0.15}px))`;
+  });
+
+  // ─── SMOOTH ANCHOR SCROLL ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // ─── STAGGER GALLERY ───
+  const galleryItems = document.querySelectorAll('.gallery-item');
+  const galleryObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (parseInt(e.target.dataset.index || 0) * 0.05) + 's';
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.05 });
+
+  galleryItems.forEach(item => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(24px)';
+    item.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    galleryObs.observe(item);
+  });
+</script>
+</body>
+</html>
